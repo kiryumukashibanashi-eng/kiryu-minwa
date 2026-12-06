@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清水義男の「ふるさと桐生のむかし話」保存会 | 公式ポータル＆デジタル民話館</title>
+  <meta name="description" content="群馬県桐生市に伝わる民話・歴史・境野かるた・伝承を後世へ。清水義男の「ふるさと桐生のむかし話」保存会 公式ポータルサイトです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="site-branding">
+        <span class="sub-label">公式デジタル民話アーカイブ</span>
+        <h1 class="site-title">
+          <span class="author-tag">清水義男の</span>「ふるさと桐生のむかし話」<span class="badge-org">保存会</span>
+        </h1>
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#home" class="nav-link active">ホーム</a></li>
+          <li><a href="#sakaino-karuta" class="nav-link">境野かるた<span class="nav-count-badge">44札</span></a></li>
+          <li><a href="#minwa-files" class="nav-link">桐生の民話ファイル<span class="nav-count-badge" id="navStoryCount">117話</span></a></li>
+          <li><a href="#theater" class="nav-link">動画・シアター</a></li>
+          <li><a href="#explorer" class="nav-link">総合資料館<span class="nav-count-badge" id="navTotalCount">8,000+</span></a></li>
+          <li><a href="#note" class="nav-link">note連載</a></li>
+          <li><a href="#about" class="nav-link">保存会について</a></li>
+        </ul>
+      </nav>
+      <a href="#google-embed" class="btn btn-sm btn-outline header-btn">Googleサイト用</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">織都・桐生の息吹を未来へ ―― 総資料 8,000点以上を収蔵</div>
+        <h2 class="hero-title">
+          語り継ぎたい、<br>
+          <span class="text-accent">ふるさとの心</span>と<span class="text-accent">先人の足跡</span>。
+        </h2>
+        <p class="hero-desc">
+          新田金山城の武将から、赤城山の鬼とお汁粉の民話、境野の歴史まで。<br>
+          郷土史家・清水義男が生涯をかけて採集・記録した「境野かるた（全44札）」と「桐生の民話ファイル（全117話）」をデジタル化し、後世へ大切に継承します。
+        </p>
+        <div class="hero-actions">
+          <a href="#sakaino-karuta" class="btn btn-primary">🎴 境野かるた（全44札）</a>
+          <a href="#minwa-files" class="btn btn-accent-gold">📚 桐生の民話ファイル（全117話）</a>
+          <a href="#theater" class="btn btn-secondary">🎬 ショート動画を観る</a>
+          <a href="#explorer" class="btn btn-ghost">🔍 全資料検索</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="pickup-tag">最新公開ショートムービー</div>
+        <div class="hero-video-preview">
+          <img src="assets/images/scene4.jpg" alt="かめさん中将とおにのしるこ" class="hero-preview-img">
+          <div class="play-overlay" onclick="openVideoModal('assets/images/かめさん中将と おにのしるこ_Shorts60秒版.mp4', '『かめさん中将と おにのしるこ』')">
+            <div class="play-icon">▶</div>
+            <span>60秒ショートを再生</span>
+          </div>
+        </div>
+        <div class="hero-card-meta">
+          <h3>『かめさん中将と おにのしるこ』</h3>
+          <p>境野の民話「水焼き」より。赤城の鬼と亀太郎中将の心温まるドタバタ劇！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Audio Bar -->
+  <div class="audio-ticker container">
+    <div class="ticker-label">🎵 おすすめ民話ソング</div>
+    <div class="ticker-content">
+      <span class="song-title">『かめさん中将と おにのしるこ』（水焼の歌）</span>
+      <audio controls src="assets/images/かめさん中将と おにのしるこ.mp3" class="header-audio-player"></audio>
+    </div>
+  </div>
+
+  <!-- Sakaino Karuta Section (All 44 Cards) -->
+  <section id="sakaino-karuta" class="section karuta-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">清水義男 著・全44札完全収録</span>
+        <h2 class="section-title">境野かるた（あ〜わ 全44札）</h2>
+        <p class="section-subtitle">五十音順に並んだ札をクリックすると、絵札・読み札・解説・朗読音声を拡大して楽しめます。</p>
+      </div>
+
+      <div class="karuta-controls-bar">
+        <div class="karuta-row-selector" id="karutaRowSelector">
+          <button class="row-btn active" data-row="all">すべて (44)</button>
+          <button class="row-btn" data-row="あ行">あ行</button>
+          <button class="row-btn" data-row="か行">か行</button>
+          <button class="row-btn" data-row="さ行">さ行</button>
+          <button class="row-btn" data-row="た行">た行</button>
+          <button class="row-btn" data-row="な行">な行</button>
+          <button class="row-btn" data-row="は行">は行</button>
+          <button class="row-btn" data-row="ま行">ま行</button>
+          <button class="row-btn" data-row="や行">や行</button>
+          <button class="row-btn" data-row="ら行">ら行</button>
+          <button class="row-btn" data-row="わ行">わ行</button>
+        </div>
+      </div>
+
+      <div class="karuta-grid" id="sakainoKarutaGrid">
+        <!-- Javascript renders all 44 cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Kiryu Minwa Files Section (Stories 001 - 102+) -->
+  <section id="minwa-files" class="section minwa-files-section bg-warm">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">清水義男 採集・全編デジタル化</span>
+        <h2 class="section-title">桐生の民話ファイル（全117編）</h2>
+        <p class="section-subtitle">桐生各地の伝承・奇譚・歴史を記録した「桐生の民話ファイル」全集アーカイブです。</p>
+      </div>
+
+      <div class="story-search-bar">
+        <input type="text" id="storySearchInput" placeholder="民話ファイル内を検索（例：長者塚、天神台、弁財天、東桐生駅、お諏訪さま...）" class="story-input">
+      </div>
+
+      <div class="story-grid" id="storyGridContainer">
+        <!-- Javascript renders story items -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Theater / Video Section -->
+  <section id="theater" class="section theater-section bg-dark">
+    <div class="container">
+      <div class="section-header text-center text-white">
+        <span class="section-tag section-tag-light">絵本アニメーション＆朗読</span>
+        <h2 class="section-title text-white">民話シアター ＆ 朗読ルーム</h2>
+        <p class="section-subtitle text-gray">テンポの良い昔話ショートムービーと、味わい深い朗読音声をお楽しみください。</p>
+      </div>
+
+      <div class="theater-showcase">
+        <div class="video-main-box">
+          <video id="mainVideoPlayer" controls poster="assets/images/scene4.jpg">
+            <source src="assets/images/かめさん中将と おにのしるこ_Shorts60秒版.mp4" type="video/mp4">
+            お使いのブラウザは動画タグをサポートしていません。
+          </video>
+          <div class="video-info-box">
+            <span class="video-badge">Shorts 60秒</span>
+            <h3 id="currentVideoTitle">『かめさん中将と おにのしるこ』（境野・水焼き）</h3>
+            <p id="currentVideoDesc">地獄の釜の蓋があく八朔の日。硬いお餅ではなく、中将の慈悲で極上のあま〜いお汁粉が届いた鬼たちの笑顔の大団円！</p>
+          </div>
+        </div>
+
+        <div class="playlist-box">
+          <h4 class="playlist-title">上映・朗読リスト</h4>
+          <div class="playlist-items">
+            <div class="playlist-item active" onclick="switchVideo('assets/images/かめさん中将と おにのしるこ_Shorts60秒版.mp4', '『かめさん中将と おにのしるこ』Shorts版', '境野の民話「水焼き」より。赤城の鬼と亀太郎中将のコミカル大団円！')">
+              <img src="assets/images/scene1.jpg" alt="水焼き">
+              <div class="item-text">
+                <strong>かめさん中将と おにのしるこ</strong>
+                <span>Shorts 60秒 / 楽曲・アニメ</span>
+              </div>
+            </div>
+            <div class="playlist-item" onclick="switchAudio('assets/images/う_今でも大好き境野小.mp3', '今でも大好き境野小（う）', '境野小学校の歴史と大イチョウ、校歌の思い出')">
+              <img src="assets/images/う_denoise-絵札20260211_0002-denoise.jpg" alt="う">
+              <div class="item-text">
+                <strong>今でも大好き境野小（う）</strong>
+                <span>楽曲・朗読 / 境野小ものがたり</span>
+              </div>
+            </div>
+            <div class="playlist-item" onclick="switchAudio('assets/images/き_切り開く初鍬ふるう高橋丹波.mp3', '切り拓く初鍬ふるう高橋丹波（き）', '新田金山城・由良氏の武将、高橋丹波守の開拓伝')">
+              <img src="assets/images/き_denoise-絵札20260211_0006-denoise.jpg" alt="き">
+              <div class="item-text">
+                <strong>切り拓く初鍬ふるう高橋丹波（き）</strong>
+                <span>歴史民話 / 由良氏四天王</span>
+              </div>
+            </div>
+            <div class="playlist-item" onclick="switchAudio('assets/images/ぬ_抜きん出た　万葉学者　橋本直香.mp3', '抜きん出た 万葉学者 橋本直香（ぬ）', '桐生が生んだ万葉集の碩学・橋本直香翁の生涯')">
+              <img src="assets/images/ぬ_denoise-絵札20260211_0022-denoise.jpg" alt="ぬ">
+              <div class="item-text">
+                <strong>万葉学者 橋本直香（ぬ）</strong>
+                <span>郷土の偉人伝 / 国学・万葉集</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Archive Explorer (All 8,000+ Materials Search) -->
+  <section id="explorer" class="section explorer-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">全コレクション横断検索</span>
+        <h2 class="section-title">総合デジタル資料館</h2>
+        <p class="section-subtitle">清水義男が採集・保管した全8,000点以上の民話原稿・PDF・音声・動画・写真を検索・閲覧できます。</p>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="search-bar-wrapper">
+          <input type="text" id="archiveSearchInput" placeholder="キーワードで探す（例：高橋丹波、水焼き、河童、PDF、境野、台風...）" class="search-input">
+          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()">&times;</button>
+        </div>
+
+        <div class="category-tabs-scroll">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all">すべて表示 (<span id="totalBadge">0</span>)</button>
+            <button class="cat-tab" data-cat="出版原稿・全集">桐生の民話ファイル</button>
+            <button class="cat-tab" data-cat="かるた・五十音">境野かるた</button>
+            <button class="cat-tab" data-cat="境野の民話">境野の民話</button>
+            <button class="cat-tab" data-cat="歴史・人物伝">歴史・人物伝</button>
+            <button class="cat-tab" data-cat="神社・仏閣・史跡">神社・仏閣・史跡</button>
+            <button class="cat-tab" data-cat="河童・天狗・妖怪奇譚">河童・天狗・妖怪</button>
+            <button class="cat-tab" data-cat="祭り・民俗・八木節">祭り・八木節</button>
+            <button class="cat-tab" data-cat="災害・歴史写真">災害・記録写真</button>
+          </div>
+        </div>
+
+        <div class="type-filter-bar">
+          <span class="type-label">形式絞り込み：</span>
+          <button class="type-btn active" data-type="all">すべて</button>
+          <button class="type-btn" data-type="PDF文書">📄 PDF</button>
+          <button class="type-btn" data-type="動画">🎬 動画</button>
+          <button class="type-btn" data-type="音声・朗読">🎧 音声</button>
+          <button class="type-btn" data-type="原稿・テキスト">📝 原稿</button>
+          <button class="type-btn" data-type="画像・写真">🖼️ 画像</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span>検索結果： <strong id="resultCount">0</strong> 件</span>
+        <span class="sync-status" id="syncStatus">データベース最終同期： 読み込み中...</span>
+      </div>
+
+      <div class="archive-items-table" id="archiveItemsContainer"></div>
+      <div class="pagination" id="paginationControls"></div>
+    </div>
+  </section>
+
+  <!-- note Integration Section -->
+  <section id="note" class="section note-section bg-warm">
+    <div class="container">
+      <div class="note-container">
+        <div class="note-info">
+          <span class="section-tag">公式note連載中</span>
+          <h2 class="section-title">制作秘話と民話読み物</h2>
+          <p class="note-desc">
+            「清水義男のふるさと桐生のむかし話」保存会では、noteにて民話の背景、動画づくりの裏話、短歌や歴史の深掘りコラムを定期連載しています。
+          </p>
+          <div class="note-features">
+            <div class="n-item">✅ 1話完結でサクッと読める昔話</div>
+            <div class="n-item">✅ 絵コンテ・動画制作のメイキング</div>
+            <div class="n-item">✅ 読者との交流・コメント欄</div>
+          </div>
+          <a href="https://note.com/" target="_blank" class="btn btn-primary note-btn">
+            📖 note公式連載ページへ行く
+          </a>
+        </div>
+        <div class="note-mockup">
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+              <span class="mockup-title">note.com / kiryu-minwa</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-tag">新着コラム</div>
+              <h4>【制作秘話】亀太郎中将はなぜ首を引っ込めたのか？〜赤城山の鬼とお汁粉の深いイイ話〜</h4>
+              <p>八月朔日の「水焼き」に込められた、硬いお餅を噛めない鬼たちへの優しさとは…</p>
+              <div class="mockup-footer">
+                <span>❤️ 48</span>
+                <span>💬 12</span>
+                <span>保存会 編集部</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Association -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="about-card">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="section-tag">保存会について</span>
+            <h2 class="section-title">清水義男の「ふるさと桐生のむかし話」保存会</h2>
+            <p>
+              古くから織物の街として栄えてきた群馬県桐生市には、豊かな自然と人々の暮らしの中で育まれた、数多くの美しい民話や歴史の伝承があります。
+            </p>
+            <p>
+              本保存会は、郷土史家・清水義男が情熱を注いで採集・記録した『境野かるた』や『桐生の民話ファイル』の貴重な原稿・かるた・音源を散逸させることなく、現代のデジタル技術（かるた、電子書籍、朗読動画、Webアーカイブ）を用いて次世代へ正しく楽しく継承することを目的として活動しています。
+            </p>
+            <div class="about-meta">
+              <div class="meta-row"><strong>名称：</strong> 清水義男の「ふるさと桐生のむかし話」保存会</div>
+              <div class="meta-row"><strong>活動内容：</strong> 境野かるた・民話ファイルのデジタルアーカイブ化、朗読・動画制作、地域文化の発信</div>
+              <div class="meta-row"><strong>拠点：</strong> 群馬県桐生市</div>
+            </div>
+          </div>
+          <div class="about-art">
+            <img src="assets/images/scene3.jpg" alt="きゅうりの馬で里帰り" class="about-img">
+            <div class="about-caption">「痛いも痒いも とっくにないよ きゅうりの馬で里帰り」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Sites Embed Tool Box -->
+  <section id="google-embed" class="section embed-section bg-dark text-white">
+    <div class="container">
+      <div class="section-header text-center text-white">
+        <span class="section-tag section-tag-light">Googleサイト管理者向け</span>
+        <h2 class="section-title text-white">Googleサイト「埋め込み」用コード</h2>
+        <p class="section-subtitle text-gray">Googleサイトの編集画面で「埋め込み」→「埋め込みコード」に貼り付けるだけで、本サイトの境野かるた・民話ファイル・シアターがそのまま動きます。</p>
+      </div>
+
+      <div class="embed-box">
+        <div class="embed-header">
+          <span>HTML埋め込みコード（iframe/ウィジェット）</span>
+          <button class="btn btn-sm btn-primary" onclick="copyEmbedCode()">📋 コードをコピー</button>
+        </div>
+        <textarea id="embedTextarea" readonly class="embed-textarea"><iframe src="https://your-domain.github.io/kiryu-minwa/google_site_embed.html" width="100%" height="800" frameborder="0" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.15);" allowfullscreen></iframe></textarea>
+        <p class="embed-note">※ ローカルプレビュー用の埋め込み単体ファイル <code>google_site_embed.html</code> も同フォルダ内に自動生成されています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <h3>清水義男の「ふるさと桐生のむかし話」保存会</h3>
+        <p>Kiryu Digital Folklore Archive</p>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 清水義男の「ふるさと桐生のむかし話」保存会 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Viewer -->
+  <div id="karutaModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

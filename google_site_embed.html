@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>桐生の民話かるた＆動画ウィジェット</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: transparent; padding: 10px; }
+    .site-header, .hero-section, .archive-section, .note-section, .about-section, .embed-section, .site-footer { display: none !important; }
+    .section { padding: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">清水義男の「ふるさと桐生のむかし話」かるた</h2>
+      <p class="section-subtitle">クリックすると絵札・解説・朗読音声が再生されます。</p>
+    </div>
+    <div class="karuta-grid" id="karutaGrid"></div>
+  </div>
+
+  <div id="karutaModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
