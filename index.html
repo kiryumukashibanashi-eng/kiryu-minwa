@@ -25,13 +25,14 @@
         <ul>
           <li><a href="#home" class="nav-link active">ホーム</a></li>
           <li><a href="#sakaino-karuta" class="nav-link">境野かるた<span class="nav-count-badge">44札</span></a></li>
-          <li><a href="#minwa-files" class="nav-link">桐生の民話ファイル<span class="nav-count-badge" id="navStoryCount">117話</span></a></li>
+          <li><a href="#minwa-files" class="nav-link">桐生の民話ファイル<span class="nav-count-badge" id="navStoryCount">111話</span></a></li>
           <li><a href="#theater" class="nav-link">動画・シアター</a></li>
           <li><a href="#explorer" class="nav-link">総合資料館<span class="nav-count-badge" id="navTotalCount">8,000+</span></a></li>
           <li><a href="#note" class="nav-link">note連載</a></li>
           <li><a href="#line-stamps" class="nav-link">LINEスタンプ</a></li>
           <li><a href="#shop" class="nav-link">ショップ</a></li>
           <li><a href="#books" class="nav-link">本の紹介</a></li>
+          <li><a href="#saiwa" class="nav-link">再話あれこれ</a></li>
           <li><a href="#about" class="nav-link">保存会について</a></li>
         </ul>
       </nav>
@@ -51,11 +52,11 @@
         </h2>
         <p class="hero-desc">
           新田金山城の武将から、赤城山の鬼とお汁粉の民話、境野の歴史まで。<br>
-          郷土史家・清水義男が生涯をかけて採集・記録した「境野かるた（全44札）」と「桐生の民話ファイル（全117話）」をデジタル化し、後世へ大切に継承します。
+          郷土史家・清水義男が生涯をかけて採集・記録した「境野かるた（全44札）」と「桐生の民話ファイル（全111話）」をデジタル化し、後世へ大切に継承します。
         </p>
         <div class="hero-actions">
           <a href="#sakaino-karuta" class="btn btn-primary">🎴 境野かるた（全44札）</a>
-          <a href="#minwa-files" class="btn btn-accent-gold">📚 桐生の民話ファイル（全117話）</a>
+          <a href="#minwa-files" class="btn btn-accent-gold">📚 桐生の民話ファイル（全111話）</a>
           <a href="#theater" class="btn btn-secondary">🎬 ショート動画を観る</a>
           <a href="#explorer" class="btn btn-ghost">🔍 全資料検索</a>
         </div>
@@ -122,16 +123,31 @@
     <div class="container">
       <div class="section-header text-center">
         <span class="section-tag">清水義男 採集・全編デジタル化</span>
-        <h2 class="section-title">桐生の民話ファイル（全117編）</h2>
+        <h2 class="section-title">桐生の民話ファイル（全111編）</h2>
         <p class="section-subtitle">桐生各地の伝承・奇譚・歴史を記録した「桐生の民話ファイル」全集アーカイブです。</p>
       </div>
 
       <div class="story-search-bar">
-        <input type="text" id="storySearchInput" placeholder="民話ファイル内を検索（例：長者塚、天神台、弁財天、東桐生駅、お諏訪さま...）" class="story-input">
+        <input type="text" id="storySearchInput" placeholder="民話ファイル内を検索（例：長者塚、天神台、弁財天、お杓子さま、お諏訪さま...）" class="story-input">
       </div>
 
       <div class="story-grid" id="storyGridContainer">
         <!-- Javascript renders story items -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Yoshiyuki Research Section -->
+  <section id="yoshiyuki-research" class="section minwa-files-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">清水義之 自身の調査</span>
+        <h2 class="section-title">義之の調査コーナー</h2>
+        <p class="section-subtitle">民話ではなく、保存会代表・清水義之が自ら調べた桐生の調査資料です。父の民話とは分けて、ここに残します。</p>
+      </div>
+
+      <div class="story-grid" id="researchGridContainer">
+        <!-- Javascript renders research items -->
       </div>
     </div>
   </section>
@@ -418,6 +434,28 @@
               <a href="https://www.amazon.co.jp/dp/B0HK29TKVR" target="_blank">Amazonで見る</a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saiwa Arekore Section -->
+  <section id="saiwa" class="section note-section bg-warm">
+    <div class="container">
+      <div class="note-container">
+        <div class="note-info">
+          <span class="section-tag">清水義男の民話論</span>
+          <h2 class="section-title">民話の再話あれこれ</h2>
+          <p class="note-desc">
+            父・清水義男が、民話を集め・語り直す（再話する）ことへの思いを綴った随筆です。初出は桐生タイムス連載コラム「日めくり随筆」（2006年5月10日〜7月26日、毎週水曜・全12回）。noteマガジンで全12回をお読みいただけます。
+          </p>
+          <div class="note-features">
+            <div class="n-item">📖 <a href="https://note.com/proper_snake4320/m/m975fb9632033" target="_blank">noteマガジン「民話の再話あれこれ」を読む</a></div>
+            <div class="n-item">📚 KDP書籍化を準備中です（2026年12月13日以降に入稿予定）。発売が決まり次第、ここでお知らせします。</div>
+          </div>
+          <a href="https://note.com/proper_snake4320/m/m975fb9632033" target="_blank" class="btn btn-primary note-btn">
+            📖 再話あれこれ（note）へ行く
+          </a>
         </div>
       </div>
     </div>
