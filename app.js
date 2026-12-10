@@ -1,4 +1,4 @@
-// Kiryu Minwa Portal Interactive Engine (Sakaino Karuta 44 cards + 117 Minwa Files)
+// Kiryu Minwa Portal Interactive Engine (Sakaino Karuta 44 cards + 111 Minwa Files + Yoshiyuki Research)
 
 const GOJUON_ROWS = {
   'あ行': ['あ', 'い', 'う', 'え', 'お'],
@@ -139,8 +139,10 @@ async function loadMinwaStories() {
     const res = await fetch('kiryu_minwa_files_list.json');
     if (res.ok) {
       KIRYU_MINWA_STORIES = await res.json();
-      document.getElementById('navStoryCount').innerText = `${KIRYU_MINWA_STORIES.length}話`;
+      const minwaOnly = KIRYU_MINWA_STORIES.filter(s => s.corner !== '義之の調査');
+      document.getElementById('navStoryCount').innerText = `${minwaOnly.length}話`;
       renderMinwaStories('');
+      renderResearchStories();
     }
   } catch (e) {
     console.log('Stories json not found or offline');
@@ -153,6 +155,7 @@ function renderMinwaStories(query = '') {
   
   const q = query.toLowerCase().trim();
   const filtered = KIRYU_MINWA_STORIES.filter(s => {
+    if (s.corner === '義之の調査') return false;
     if (!q) return true;
     return s.title.toLowerCase().includes(q) || s.folder.toLowerCase().includes(q) || s.number.includes(q);
   });
@@ -169,7 +172,7 @@ function renderMinwaStories(query = '') {
     
     card.innerHTML = `
       <div class="story-header-row">
-        ${s.number ? `<span class="story-num-badge">第${s.number}話</span>` : `<span class="story-num-badge">特集</span>`}
+        ${s.badge ? `<span class="story-num-badge">${s.badge}</span>` : (s.number && s.number !== '特集' ? `<span class="story-num-badge">第${s.number}話</span>` : `<span class="story-num-badge">特集</span>`)}
         <h4>${s.title}</h4>
       </div>
       <div class="story-assets-bar">
@@ -178,6 +181,38 @@ function renderMinwaStories(query = '') {
           (c.video ? `<span class="asset-pill asset-mp4">🎬 動画 (${c.video})</span>` : '') +
           (c.audio ? `<span class="asset-pill asset-mp3">🎧 音声 (${c.audio})</span>` : '') +
           (c.text ? `<span class="asset-pill asset-docx">📝 原稿 (${c.text})</span>` : '') +
+          `<span class="asset-pill asset-img">🖼️ 画像 (${c.image || 0})</span>`; })()}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// 義之の調査コーナー（民話一覧とは別に表示）
+function renderResearchStories() {
+  const grid = document.getElementById('researchGridContainer');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const research = KIRYU_MINWA_STORIES.filter(s => s.corner === '義之の調査');
+  if (research.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#888;">調査資料は準備中です。</div>`;
+    return;
+  }
+  research.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'story-card';
+    card.onclick = () => openStoryModal(s);
+    card.innerHTML = `
+      <div class="story-header-row">
+        <span class="story-num-badge">義之の調査</span>
+        <h4>${s.title}</h4>
+      </div>
+      <div class="story-assets-bar">
+        ${(() => { const c = s.counts || {}; return '' +
+          (c.pdf ? `<span class="asset-pill asset-pdf">📄 PDF (${c.pdf})</span>` : '') +
+          (c.video ? `<span class="asset-pill asset-mp4">🎬 動画 (${c.video})</span>` : '') +
+          (c.audio ? `<span class="asset-pill asset-mp3">🎧 音声 (${c.audio})</span>` : '') +
+          (c.text ? `<span class="asset-pill asset-docx">📝 資料 (${c.text})</span>` : '') +
           `<span class="asset-pill asset-img">🖼️ 画像 (${c.image || 0})</span>`; })()}
       </div>
     `;
@@ -228,7 +263,7 @@ function openStoryModal(s) {
   body.innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span class="section-tag" style="margin:0;">桐生の民話ファイル ${s.number ? '第' + s.number + '話' : '特集'}</span>
+        <span class="section-tag" style="margin:0;">${s.corner === '義之の調査' ? '義之の調査（特集）' : '桐生の民話ファイル ' + (s.number && s.number !== '特集' ? '第' + s.number + '話' : '特集')}</span>
         <span style="font-size:0.85rem;color:#888;">📂 <code>@桐生の民話ファイル/${s.folder}</code></span>
       </div>
       <h3 style="font-size:1.8rem;color:#1b2a4a;margin:8px 0 20px;font-family:'Noto Serif JP', serif;border-bottom:2px solid #b91c1c;padding-bottom:8px;">
