@@ -125,7 +125,7 @@ function openKarutaModal(k) {
         
         <div style="margin-top:16px;">
           <label style="font-weight:700;font-size:0.85rem;color:#c84b31;display:block;margin-bottom:6px;">🎵 朗読・楽曲を再生：</label>
-          ${['ま','み','も','ゆ','れ','わ'].includes(k.letter) ? `<p style="color:#888;font-size:0.85rem;">※ この札の朗読音声は準備中です。</p>` : `<audio controls src="${k.audio}" autoplay style="width:100%;" onerror="this.outerHTML='<p style=\\'color:#888;font-size:0.85rem;\\'>※ 音声は現在準備・整理中です。</p>'"></audio>`}
+          ${['ゆ','れ','わ'].includes(k.letter) ? `<p style="color:#888;font-size:0.85rem;">※ この札の朗読音声は準備中です。</p>` : `<audio controls src="${k.audio}" autoplay style="width:100%;" onerror="this.outerHTML='<p style=\\'color:#888;font-size:0.85rem;\\'>※ 音声は現在準備・整理中です。</p>'"></audio>`}
         </div>
       </div>
     </div>
