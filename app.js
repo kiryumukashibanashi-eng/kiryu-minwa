@@ -260,15 +260,42 @@ function openStoryModal(s) {
   const counts = s.counts || { pdf: (s.pdfs||[]).length, audio: (s.mp3s||[]).length, video: (s.mp4s||[]).length, text: (s.docxs||[]).length, total: s.total_files || 0 };
   const samples = s.sample_files || { pdf: (s.pdfs||[]).slice(0,3), audio: (s.mp3s||[]).slice(0,3), video: (s.mp4s||[]).slice(0,3), text: [] };
   
+  // Synopsis & external links (note / YouTube / Romancer)
+  let synopsisHtml = '';
+  if (s.synopsis) {
+    synopsisHtml = `
+      <div style="background:#fdf6e3;border:1px solid #e8d5a8;border-radius:10px;padding:18px 20px;margin-bottom:20px;">
+        <h4 style="font-size:1.05rem;color:#78350f;margin:0 0 8px;">📝 あらすじ</h4>
+        <p style="margin:0;line-height:1.9;color:#2c3e50;">${s.synopsis}</p>
+      </div>
+    `;
+  }
+  let linksHtml = '';
+  if (s.links) {
+    const L = s.links;
+    const items = [];
+    if (L.note) items.push(`<a href="${L.note}" target="_blank" style="display:inline-block;background:#41c9b4;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:0.9rem;">📖 note記事を読む</a>`);
+    if (L.youtube) items.push(`<a href="${L.youtube}" target="_blank" style="display:inline-block;background:#c4302b;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:0.9rem;">▶️ YouTube本編</a>`);
+    if (L.short) items.push(`<a href="${L.short}" target="_blank" style="display:inline-block;background:#e62117;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:0.9rem;">▶️ YouTubeショート</a>`);
+    if (L.romancer) items.push(`<a href="${L.romancer}" target="_blank" style="display:inline-block;background:#78350f;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:0.9rem;">📄 Romancer翻刻版</a>`);
+    if (items.length) {
+      linksHtml = `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">${items.join('')}</div>`;
+    }
+  }
+  
   body.innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span class="section-tag" style="margin:0;">${s.corner === '義之の調査' ? '義之の調査（特集）' : '桐生の民話ファイル ' + (s.number && s.number !== '特集' ? '第' + s.number + '話' : '特集')}</span>
+        <span class="section-tag" style="margin:0;">${s.corner === '義之の調査' ? '義之の調査（特集）' : '桐生の民話ファイル ' + (s.badge ? s.badge : (s.number && s.number !== '特集' ? '第' + s.number + '話' : '特集'))}</span>
         <span style="font-size:0.85rem;color:#888;">📂 <code>@桐生の民話ファイル/${s.folder}</code></span>
       </div>
       <h3 style="font-size:1.8rem;color:#1b2a4a;margin:8px 0 20px;font-family:'Noto Serif JP', serif;border-bottom:2px solid #b91c1c;padding-bottom:8px;">
         ${s.title}
       </h3>
+      
+      <!-- Synopsis & Links -->
+      ${synopsisHtml}
+      ${linksHtml}
       
       <!-- Manuscript Section -->
       ${manuscriptHtml}
