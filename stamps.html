@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINEスタンプ総合コーナー | ふるさと桐生のむかし話保存会</title>
+<meta name="description" content="コザクラインコの千代郎、シーズー犬パル、河童の梅たんなど、清水義之のLINEスタンプ全セットの総合ページ。">
+<style>
+body{font-family:"Noto Sans JP",sans-serif;margin:0;background:#fdf8ee;color:#333}
+header{background:#2e5e4e;color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:1.6rem}
+main{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:120px;height:120px;object-fit:contain}
+.card h3{font-size:1rem;margin:10px 0 6px}
+.card p{font-size:.85rem;color:#666;margin:0 0 12px;min-height:2.6em}
+.buy{display:inline-block;background:#06c755;color:#fff;text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:700}
+.badge{display:inline-block;background:#e8a33d;color:#fff;font-size:.75rem;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+h2{margin:36px 0 14px;color:#2e5e4e}
+ul.all{columns:2;line-height:2}
+@media(max-width:600px){ul.all{columns:1}}
+footer{text-align:center;padding:24px;color:#888;font-size:.85rem}
+a{color:#2e5e4e}
+</style>
+</head>
+<body>
+<header>
+<h1>🦜 LINEスタンプ総合コーナー</h1>
+<p>コザクラインコの千代郎、シーズー犬パル、河童の梅たん――<br>清水義之のLINEスタンプは、ここから全部見られます。</p>
+</header>
+<main>
+<h2>おすすめ・売れ筋</h2>
+<div class="grid" id="featured"></div>
+
+<h2>そのほかのセット</h2>
+<p>全73件は<a href="https://store.line.me/stickershop/author/5960100/ja" target="_blank">LINE STORE 作者ページ</a>でご覧いただけます。季節もの（クリスマス・お正月・桜・秋）や白滝姫シリーズもそろっています。</p>
+<ul class="all">
+<li>桜の下の千代郎</li><li>千代郎のこどもの日 こいのぼり40</li>
+<li>モヤイ君</li><li>Choro the Lovebird: Daily 40 Set</li>
+<li>パルがメリクリ</li><li>Christmas Choro</li>
+<li>動く！コザクラインコのチョロ：Xmas</li><li>ハロウィーンのちょろ</li>
+<li>チョロの慰め</li><li>お茶婆さんの話</li>
+<li>桐生の白滝姫伝説スタンプ</li><li>むかつくAI</li>
+<li>ご機嫌斜めの白滝姫</li><li>日本の文豪秋を語る</li>
+<li>秋の白滝姫</li><li>秋の梅たん</li><li>秋の天狗</li>
+<li>おデブなパグ 秋を感じる</li><li>秋のパル</li><li>小夏の秋</li>
+</ul>
+<p style="text-align:center;margin-top:32px"><a class="buy" href="https://store.line.me/stickershop/author/5960100/ja" target="_blank">🛒 LINE STORE 作者ページへ</a></p>
+<p style="text-align:center"><a href="./">← ふるさと桐生のむかし話保存会 トップへ戻る</a></p>
+</main>
+<footer>ふるさと桐生のむかし話保存会</footer>
+<script>
+const sets=[
+["千代郎の返事はあとで40",38535882,"すぐ返事できないときに。「読みました」「返事は明日」など40個。","人気No.1"],
+["シーズーのパル：新年あいさつ40個",38290155,"パルの年末年始・お正月あいさつ40個。","人気"],
+["あけましておめでとう 羊のおやすみ40",38658308,"羊の新年あいさつとおやすみ40枚。年末年始に。","新作"],
+["リハビリ応援カメ40 入院・回復の近況報告",38658259,"「今日は歩けたよ」入院・リハビリの近況報告に。","新作"],
+["もぐら父さんのため込み40",38645250,"ため込むもぐら父さんの日常スタンプ40個。",""],
+["透析ライフを支える！毎日使える40個セット",38290211,"透析の日も気持ちは軽く。毎日使える40個。",""],
+["透析あるある第2弾 千代郎の本音40個",38398952,"透析あるある、本音で語る第2弾。",""],
+["群馬県民専用！千代郎の上州弁だんべ40",38454655,"上州弁で日常会話。群馬県民専用だんべ。",""],
+["郁子さんの毎日スタンプ",38290256,"毎日のあいさつと返事に使える40個。",""],
+["動く千代郎のいたずら 切り絵風",38254552,"動くアニメーションスタンプ（250円）。","動く"],
+["千代郎のいたずら 切り絵風",38290570,"切り絵風の千代郎、いたずらと日常の返事。",""],
+["河童の梅たん クリスマス",38444802,"河童の梅たんのクリスマススタンプ。",""],
+["キジトラ猫の小夏：毎日使える40個",38238540,"キジトラ猫・小夏の毎日スタンプ40個。",""],
+["千代郎の本音スラング40",38543036,"本音スラングで気持ちを伝える40個。",""],
+["むかつくA！２",38543954,"むかつくAIへの本音リアクション第2弾。",""]
+];
+document.getElementById('featured').innerHTML=sets.map(([t,id,d,b])=>`
+<div class="card">${b?`<span class="badge">${b}</span><br>`:''}
+<img src="https://stickershop.line-scdn.net/stickershop/v1/product/${id}/LINEStorePC/main.png?v=1" alt="${t}" loading="lazy">
+<h3>${t}</h3><p>${d}</p>
+<a class="buy" href="https://store.line.me/stickershop/product/${id}/ja" target="_blank">LINE STOREで見る</a></div>`).join('');
+</script>
+</body>
+</html>
